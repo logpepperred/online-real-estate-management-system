@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="650" cy="110" r="46" fill="#fef3c7" opacity="0.22"/>
+  <path d="M120 420 L120 220 L260 150 L400 220 L400 420 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M360 420 L360 170 L530 110 L680 170 L680 420 Z" fill="#ffffff" opacity="0.2"/>
+  <rect x="410" y="210" width="45" height="55" rx="4" fill="#e2e8f0" opacity="0.45"/>
+  <rect x="480" y="210" width="45" height="55" rx="4" fill="#e2e8f0" opacity="0.45"/>
+  <rect x="550" y="210" width="45" height="55" rx="4" fill="#e2e8f0" opacity="0.45"/>
+  <rect x="410" y="295" width="45" height="55" rx="4" fill="#e2e8f0" opacity="0.45"/>
+  <rect x="480" y="295" width="45" height="125" rx="4" fill="#99f6e4" opacity="0.45"/>
+  <rect x="550" y="295" width="45" height="55" rx="4" fill="#e2e8f0" opacity="0.45"/>
+  <rect x="0" y="420" width="800" height="80" fill="#0f172a" opacity="0.45"/>
+  <text x="400" y="465" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#f8fafc" letter-spacing="2">ESTATEHUB CURATED PROPERTY</text>
+</svg>

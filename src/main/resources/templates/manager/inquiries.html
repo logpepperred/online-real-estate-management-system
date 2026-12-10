@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: header('Inquiries & Viewing Tours')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container-fluid px-4 py-4">
+    <div class="row">
+        <!-- Manager Sidebar -->
+        <div class="col-lg-2 mb-4">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="text-center py-3 border-bottom mb-3">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-2">
+                        <i class="bi bi-building-gear fs-3"></i>
+                    </div>
+                    <h6 class="fw-bold mb-0" th:text="${currentUser.name}">Manager</h6>
+                    <small class="badge bg-success-subtle text-success">Property Manager</small>
+                </div>
+                <ul class="nav flex-column gap-1">
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/manager/dashboard}"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/manager/properties}"><i class="bi bi-houses me-2"></i> My Properties</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/manager/applications}"><i class="bi bi-inbox me-2"></i> Applications</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/manager/agreements}"><i class="bi bi-file-earmark-check me-2"></i> Agreements</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-semibold text-primary" th:href="@{/manager/inquiries}"><i class="bi bi-calendar-check me-2"></i> Inquiries &amp; Tours</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/messages}"><i class="bi bi-chat-dots me-2"></i> Messages</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" th:href="@{/manager/analytics}"><i class="bi bi-graph-up me-2"></i> Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1">Property Inquiries &amp; Viewing Appointments</h3>
+                    <p class="text-muted mb-0">Respond to prospective renter inquiries and confirm scheduled property tours.</p>
+                </div>
+            </div>
+
+            <!-- Appointments Table -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-calendar-event text-primary me-2"></i>Scheduled Property Tours</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Property</th>
+                                <th>Visitor</th>
+                                <th>Date &amp; Slot</th>
+                                <th>Notes</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="appt : ${appointments}">
+                                <td>
+                                    <a th:href="@{/properties/{id}(id=${appt.propertyId})}" class="fw-semibold text-decoration-none" th:text="${appt.propertyTitle}">Property</a>
+                                    <div class="small text-muted" th:text="${appt.propertyCity}">City</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold" th:text="${appt.visitorName}">Visitor</div>
+                                    <div class="small text-muted" th:text="${appt.visitorEmail}">email</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold" th:text="${appt.appointmentDate}">2026-12-15</div>
+                                    <span class="small text-muted" th:text="${appt.timeSlot}">10:30 AM</span>
+                                </td>
+                                <td class="small text-muted" th:text="${appt.notes}">Notes</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${appt.status == 'CONFIRMED' ? 'badge-approved' : (appt.status == 'CANCELLED' ? 'badge-rejected' : 'badge-pending')}"
+                                          th:text="${appt.status}">PENDING</span>
+                                </td>
+                                <td class="text-end">
+                                    <form th:action="@{/manager/appointments/status/{id}(id=${appt.id})}" method="post" class="d-inline-flex gap-1">
+                                        <button type="submit" name="status" value="CONFIRMED" class="btn btn-sm btn-outline-success">Confirm</button>
+                                        <button type="submit" name="status" value="COMPLETED" class="btn btn-sm btn-outline-primary">Complete</button>
+                                        <button type="submit" name="status" value="CANCELLED" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${appointments == null or appointments.isEmpty()}">
+                                <td colspan="6" class="text-center text-muted py-4">No viewing appointments scheduled yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inquiries Table -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-envelope-paper text-primary me-2"></i>Incoming Property Inquiries</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Property</th>
+                                <th>Sender</th>
+                                <th>Subject &amp; Message</th>
+                                <th>Status</th>
+                                <th class="text-end">Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="inq : ${inquiries}">
+                                <td class="fw-semibold" th:text="${inq.propertyTitle}">Property</td>
+                                <td>
+                                    <div class="fw-semibold" th:text="${inq.senderName}">Sender</div>
+                                    <div class="small text-muted" th:text="${inq.senderEmail}">email</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold small" th:text="${inq.subject}">Subject</div>
+                                    <div class="small text-muted" th:text="${inq.message}">Message</div>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${inq.status == 'RESOLVED' ? 'badge-approved' : (inq.status == 'CONTACTED' ? 'badge-rented' : 'badge-pending')}"
+                                          th:text="${inq.status}">NEW</span>
+                                </td>
+                                <td class="text-end">
+                                    <form th:action="@{/manager/inquiries/status/{id}(id=${inq.id})}" method="post" class="d-inline-flex gap-1">
+                                        <button type="submit" name="status" value="CONTACTED" class="btn btn-sm btn-outline-primary">Mark Contacted</button>
+                                        <button type="submit" name="status" value="RESOLVED" class="btn btn-sm btn-outline-success">Resolve</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${inquiries == null or inquiries.isEmpty()}">
+                                <td colspan="5" class="text-center text-muted py-4">No property inquiries received yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

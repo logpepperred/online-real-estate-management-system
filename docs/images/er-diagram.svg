@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="crowMany" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,6 L10,1 M0,6 L10,6 M0,6 L10,11" stroke="#3b82f6" stroke-width="1.6" fill="none"/>
+    </marker>
+    <marker id="oneBar" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M4,1 L4,9" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="720" fill="url(#bgGrad)"/>
+
+  <!-- Title Header -->
+  <text x="580" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">EstateHub — Online Real Estate Management System (ER Diagram)</text>
+  <text x="580" y="60" text-anchor="middle" font-size="13" fill="#64748b">Normalized Relational Schema (3NF) • Primary Keys, Foreign Keys &amp; Cardinalities</text>
+
+  <!-- Relationship Connectors -->
+  <!-- users -> properties -->
+  <path d="M 270 185 L 430 185" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="350" y="177" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">manages (1:N)</text>
+
+  <!-- property_categories -> properties -->
+  <path d="M 575 140 L 575 185" stroke="#3b82f6" stroke-width="2" fill="none"/>
+  <path d="M 575 160 L 575 190" stroke="#3b82f6" stroke-width="2" fill="none" marker-end="url(#crowMany)"/>
+  <rect x="650" y="95" width="160" height="32" rx="6" fill="#dbeafe"/>
+  <path d="M 790 120 L 790 185 L 690 185" stroke="#3b82f6" stroke-width="2" fill="none" marker-end="url(#crowMany)"/>
+
+  <!-- properties -> property_images -->
+  <path d="M 690 220 L 870 220" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="780" y="212" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">has gallery (1:N)</text>
+
+  <!-- properties -> property_inquiries -->
+  <path d="M 690 285 L 870 365" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="785" y="315" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">receives (1:N)</text>
+
+  <!-- properties -> appointments -->
+  <path d="M 560 355 L 560 470" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="612" y="415" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">scheduled (1:N)</text>
+
+  <!-- users -> appointments -->
+  <path d="M 270 275 L 430 515" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#crowMany)"/>
+  <text x="325" y="405" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">agent / visitor</text>
+
+  <!-- users -> rental_applications -->
+  <path d="M 155 320 L 155 470" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="105" y="405" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">applies (1:N)</text>
+
+  <!-- properties -> rental_applications -->
+  <path d="M 430 300 L 270 490" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+
+  <!-- properties -> rental_agreements -->
+  <path d="M 670 355 L 870 495" stroke="#0d9488" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="795" y="425" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">leased (1:N)</text>
+
+  <!-- ENTITY: users -->
+  <g filter="url(#cardShadow)" transform="translate(40, 100)">
+    <rect width="230" height="220" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="230" height="36" rx="10" fill="#0f172a"/>
+    <rect y="26" width="230" height="10" fill="#0f172a"/>
+    <text x="14" y="23" font-size="14" font-weight="700" fill="#ffffff">users</text>
+    <text x="216" y="23" text-anchor="end" font-size="11" fill="#94a3b8">Entity</text>
+    <text x="14" y="58" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="80" font-size="12" fill="#334155">    name : VARCHAR(120)</text>
+    <text x="14" y="102" font-size="12" fill="#334155">UK  email : VARCHAR(150)</text>
+    <text x="14" y="124" font-size="12" fill="#334155">    password : VARCHAR(255)</text>
+    <text x="14" y="146" font-size="12" fill="#334155">    role : VARCHAR(40)</text>
+    <text x="14" y="168" font-size="12" fill="#334155">    phone_number : VARCHAR</text>
+    <text x="14" y="190" font-size="12" fill="#334155">    enabled : BOOLEAN</text>
+    <text x="14" y="210" font-size="11" fill="#64748b">    created_at, updated_at</text>
+  </g>
+
+  <!-- ENTITY: property_categories -->
+  <g filter="url(#cardShadow)" transform="translate(870, 75)">
+    <rect width="250" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="250" height="34" rx="10" fill="#1e40af"/>
+    <rect y="24" width="250" height="10" fill="#1e40af"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">property_categories</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="75" font-size="12" fill="#334155">UK  name : VARCHAR(60)</text>
+    <text x="14" y="96" font-size="12" fill="#334155">UK  slug : VARCHAR(60)</text>
+    <text x="14" y="116" font-size="12" fill="#334155">    icon_class, description</text>
+  </g>
+  <path d="M 870 135 L 690 190" stroke="#3b82f6" stroke-width="2" fill="none" marker-start="url(#oneBar)" marker-end="url(#crowMany)"/>
+  <text x="775" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">categorizes (1:N)</text>
+
+  <!-- ENTITY: properties -->
+  <g filter="url(#cardShadow)" transform="translate(430, 105)">
+    <rect width="260" height="250" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect width="260" height="36" rx="10" fill="#2563eb"/>
+    <rect y="26" width="260" height="10" fill="#2563eb"/>
+    <text x="14" y="23" font-size="14" font-weight="700" fill="#ffffff">properties</text>
+    <text x="246" y="23" text-anchor="end" font-size="11" fill="#dbeafe">Core Entity</text>
+    <text x="14" y="58" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="79" font-size="12" fill="#0369a1" font-weight="600">FK  category_id : BIGINT</text>
+    <text x="14" y="100" font-size="12" fill="#0369a1" font-weight="600">FK  manager_id : BIGINT</text>
+    <text x="14" y="121" font-size="12" fill="#334155">    title, description</text>
+    <text x="14" y="142" font-size="12" fill="#334155">    address, city, state, zip_code</text>
+    <text x="14" y="163" font-size="12" fill="#334155">    price, security_deposit</text>
+    <text x="14" y="184" font-size="12" fill="#334155">    bedrooms, bathrooms, area_sq_ft</text>
+    <text x="14" y="205" font-size="12" fill="#334155">    property_type, image_url</text>
+    <text x="14" y="226" font-size="12" fill="#334155">    status, views_count, is_featured</text>
+    <text x="14" y="244" font-size="11" fill="#64748b">    created_at, updated_at</text>
+  </g>
+
+  <!-- ENTITY: property_images -->
+  <g filter="url(#cardShadow)" transform="translate(870, 215)">
+    <rect width="250" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="250" height="34" rx="10" fill="#0f766e"/>
+    <rect y="24" width="250" height="10" fill="#0f766e"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">property_images</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="74" font-size="12" fill="#0369a1" font-weight="600">FK  property_id : BIGINT</text>
+    <text x="14" y="94" font-size="12" fill="#334155">    image_url, caption</text>
+    <text x="14" y="112" font-size="12" fill="#334155">    is_primary, display_order</text>
+  </g>
+
+  <!-- ENTITY: property_inquiries -->
+  <g filter="url(#cardShadow)" transform="translate(870, 355)">
+    <rect width="250" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="250" height="34" rx="10" fill="#7c3aed"/>
+    <rect y="24" width="250" height="10" fill="#7c3aed"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">property_inquiries</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="74" font-size="12" fill="#0369a1" font-weight="600">FK  property_id, user_id</text>
+    <text x="14" y="94" font-size="12" fill="#334155">    sender_name, sender_email</text>
+    <text x="14" y="114" font-size="12" fill="#334155">    subject, message, status</text>
+  </g>
+
+  <!-- ENTITY: rental_applications -->
+  <g filter="url(#cardShadow)" transform="translate(40, 470)">
+    <rect width="240" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="240" height="34" rx="10" fill="#0369a1"/>
+    <rect y="24" width="240" height="10" fill="#0369a1"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">rental_applications</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="74" font-size="12" fill="#0369a1" font-weight="600">FK  property_id : BIGINT</text>
+    <text x="14" y="94" font-size="12" fill="#0369a1" font-weight="600">FK  tenant_id : BIGINT</text>
+    <text x="14" y="114" font-size="12" fill="#334155">    move_in_date, monthly_income</text>
+    <text x="14" y="134" font-size="12" fill="#334155">    occupation, status, applied_at</text>
+  </g>
+
+  <!-- ENTITY: appointments -->
+  <g filter="url(#cardShadow)" transform="translate(430, 470)">
+    <rect width="260" height="155" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="260" height="34" rx="10" fill="#4338ca"/>
+    <rect y="24" width="260" height="10" fill="#4338ca"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">appointments</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="74" font-size="12" fill="#0369a1" font-weight="600">FK  property_id, agent_id, visitor_id</text>
+    <text x="14" y="95" font-size="12" fill="#334155">    visitor_name, visitor_email</text>
+    <text x="14" y="115" font-size="12" fill="#334155">    appointment_date, time_slot</text>
+    <text x="14" y="135" font-size="12" fill="#334155">    notes, status, created_at</text>
+  </g>
+
+  <!-- ENTITY: rental_agreements -->
+  <g filter="url(#cardShadow)" transform="translate(870, 500)">
+    <rect width="250" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect width="250" height="34" rx="10" fill="#0f766e"/>
+    <rect y="24" width="250" height="10" fill="#0f766e"/>
+    <text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">rental_agreements</text>
+    <text x="14" y="54" font-size="12" fill="#b45309" font-weight="700">PK  id : BIGINT</text>
+    <text x="14" y="74" font-size="12" fill="#0369a1" font-weight="600">FK  property_id, tenant_id, manager_id</text>
+    <text x="14" y="95" font-size="12" fill="#334155">    start_date, end_date</text>
+    <text x="14" y="115" font-size="12" fill="#334155">    monthly_rent, security_deposit</text>
+    <text x="14" y="134" font-size="12" fill="#334155">    terms_and_conditions, status</text>
+  </g>
+
+  <!-- Footer Note on Supporting Tables -->
+  <rect x="40" y="658" width="1080" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="580" y="683" text-anchor="middle" font-size="12" fill="#475569">
+    Supporting Operational Tables: <tspan font-weight="600" fill="#0f172a">messages</tspan> (sender_id, recipient_id, property_id) • <tspan font-weight="600" fill="#0f172a">notifications</tspan> (recipient_id) • <tspan font-weight="600" fill="#0f172a">activity_logs</tspan> (user_id) • <tspan font-weight="600" fill="#0f172a">system_settings</tspan>
+  </text>
+</svg>

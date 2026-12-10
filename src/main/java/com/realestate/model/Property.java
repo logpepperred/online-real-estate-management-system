@@ -4,7 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "properties")
@@ -41,7 +42,15 @@ public class Property extends BaseEntity {
 
     private String propertyType = "Apartment";
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private PropertyCategory category;
+
     private String imageUrl;
+
+    @OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("displayOrder ASC")
+    private List<PropertyImage> images = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -54,6 +63,9 @@ public class Property extends BaseEntity {
     private User manager;
 
     private Integer viewsCount = 0;
+
+    @Column(name = "is_featured", nullable = false)
+    private boolean featured = true;
 
     public Property() {
     }
@@ -212,4 +224,47 @@ public class Property extends BaseEntity {
         this.viewsCount = viewsCount;
     }
 
+    public PropertyCategory getCategory() {
+        return category;
+    }
+
+    public void setCategory(PropertyCategory category) {
+        this.category = category;
+        if (category != null && (this.propertyType == null || this.propertyType.isBlank())) {
+            this.propertyType = category.getName();
+        }
+    }
+
+    public List<PropertyImage> getImages() {
+        return images;
+    }
+
+    public void setImages(List<PropertyImage> images) {
+        this.images = images;
+    }
+
+    public boolean isFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(boolean featured) {
+        this.featured = featured;
+    }
+
+    /**
+     * Resolves the best display image URL: explicit imageUrl, primary gallery photo, or local fallback.
+     */
+    public String getPrimaryImageUrl() {
+        if (imageUrl != null && !imageUrl.isBlank()) {
+            return imageUrl;
+        }
+        if (images != null && !images.isEmpty()) {
+            return images.stream()
+                    .filter(PropertyImage::isPrimary)
+                    .map(PropertyImage::getImageUrl)
+                    .findFirst()
+                    .orElse(images.get(0).getImageUrl());
+        }
+        return "/images/property-placeholder.svg";
+    }
 }

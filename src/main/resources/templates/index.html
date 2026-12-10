@@ -7,103 +7,76 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <!-- Hero Section -->
-<section class="py-5 bg-white border-bottom">
-    <div class="container py-4 text-center">
-        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-semibold mb-3">
-            <i class="bi bi-patch-check-fill me-1"></i> Second Year B.Tech Java Project Demo
-        </span>
-        <h1 class="display-4 fw-bold text-dark mb-3">
-            Find, Rent &amp; Manage Properties <br class="d-none d-md-block"><span class="text-primary">All in One Platform</span>
-        </h1>
-        <p class="lead text-muted mx-auto mb-4" style="max-width: 650px;">
-            A comprehensive Real Estate Management System featuring dedicated portals for <strong>Tenants</strong>, <strong>Property Managers</strong>, and <strong>Administrators</strong>.
-        </p>
-
-        <!-- Search Bar -->
-        <div class="card shadow-sm border p-3 mx-auto" style="max-width: 850px; border-radius: 16px;">
-            <form th:action="@{/properties}" method="get" class="row g-2 align-items-center">
-                <div class="col-md-5">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-geo-alt"></i></span>
-                        <input type="text" name="keyword" class="form-control border-start-0" placeholder="City, neighborhood, or keyword...">
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <select name="propertyType" class="form-select">
-                        <option value="">All Property Types</option>
-                        <option value="Apartment">Apartment</option>
-                        <option value="Villa">Villa</option>
-                        <option value="Condo">Condo</option>
-                        <option value="Studio">Studio</option>
-                        <option value="Townhouse">Townhouse</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <select name="bedrooms" class="form-select">
-                        <option value="">Bedrooms</option>
-                        <option value="1">1+ BHK</option>
-                        <option value="2">2+ BHK</option>
-                        <option value="3">3+ BHK</option>
-                        <option value="4">4+ BHK</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100 py-2">
-                        <i class="bi bi-search me-1"></i> Search
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</section>
-
-<!-- Role Portals Overview -->
-<section class="py-5 bg-light">
+<section class="eh-hero">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold">Dedicated Portals for Every User</h2>
-            <p class="text-muted">Designed according to project requirements with role-based access control.</p>
-        </div>
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-10 eh-animate-up">
+                <span class="eh-hero-badge mb-3">
+                    <i class="bi bi-patch-check-fill text-warning"></i>
+                    Verified Listings &bull; Transparent Leasing &bull; Instant Tours
+                </span>
+                <h1 class="display-4 font-display fw-bold mb-3">
+                    Discover Refined Living &amp; Effortless Property Management
+                </h1>
+                <p class="lead text-light opacity-75 mx-auto mb-4" style="max-width: 680px;">
+                    Explore curated apartments, private villas, and waterfront condos. Schedule guided property tours,
+                    submit inquiries directly to licensed managers, and manage digital leases in one place.
+                </p>
 
-        <div class="row g-4">
-            <!-- Tenant Card -->
-            <div class="col-md-4">
-                <div class="card h-100 card-hover p-4 text-center border-0 shadow-sm">
-                    <div class="stat-icon bg-info-subtle text-info mx-auto mb-3">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <h4 class="fw-bold">Tenant Portal</h4>
-                    <p class="text-muted small">Search properties, apply online, manage rental agreements, and update personal rental history profile.</p>
-                    <div class="mt-auto">
-                        <a th:href="@{/tenant/dashboard}" class="btn btn-outline-info w-100">Access Tenant Portal</a>
-                    </div>
+                <!-- Search Card -->
+                <div class="eh-hero-search mx-auto" style="max-width: 960px;">
+                    <form th:action="@{/properties}" method="get" class="row g-2 align-items-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 text-primary"><i class="bi bi-geo-alt-fill"></i></span>
+                                <input type="text" name="keyword" class="form-control border-start-0" placeholder="City, address, or property name...">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <select name="propertyType" class="form-select">
+                                <option value="">All Property Categories</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.name}" th:text="${cat.name}">Apartment</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <select name="bedrooms" class="form-select">
+                                <option value="">Any Beds</option>
+                                <option value="1">1+ Beds</option>
+                                <option value="2">2+ Beds</option>
+                                <option value="3">3+ Beds</option>
+                                <option value="4">4+ Beds</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-1 col-md-4">
+                            <input type="number" name="maxPrice" class="form-control" placeholder="Max $">
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="bi bi-search me-1"></i> Search
+                            </button>
+                        </div>
+                    </form>
                 </div>
-            </div>
 
-            <!-- Property Manager Card -->
-            <div class="col-md-4">
-                <div class="card h-100 card-hover p-4 text-center border-0 shadow-sm">
-                    <div class="stat-icon bg-success-subtle text-success mx-auto mb-3">
-                        <i class="bi bi-building-gear"></i>
+                <!-- Live DB Metrics Strip -->
+                <div class="row g-3 justify-content-center mt-4 mx-auto" style="max-width: 720px;">
+                    <div class="col-4">
+                        <div class="eh-stat-pill">
+                            <div class="fs-4 fw-bold" th:text="${totalProperties} + '+'">4+</div>
+                            <div class="small opacity-75">Verified Listings</div>
+                        </div>
                     </div>
-                    <h4 class="fw-bold">Property Manager</h4>
-                    <p class="text-muted small">List &amp; update properties, review rental applications, create rental agreements, message tenants, and monitor listing analytics.</p>
-                    <div class="mt-auto">
-                        <a th:href="@{/manager/dashboard}" class="btn btn-outline-success w-100">Access Manager Portal</a>
+                    <div class="col-4">
+                        <div class="eh-stat-pill">
+                            <div class="fs-4 fw-bold" th:text="${totalManagers} + '+'">2+</div>
+                            <div class="small opacity-75">Property Advisors</div>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Admin Card -->
-            <div class="col-md-4">
-                <div class="card h-100 card-hover p-4 text-center border-0 shadow-sm">
-                    <div class="stat-icon bg-primary-subtle text-primary mx-auto mb-3">
-                        <i class="bi bi-shield-lock-fill"></i>
-                    </div>
-                    <h4 class="fw-bold">Administrator</h4>
-                    <p class="text-muted small">Oversee system, approve or reject listings, manage user accounts &amp; roles, configure system settings, and inspect activity logs.</p>
-                    <div class="mt-auto">
-                        <a th:href="@{/admin/dashboard}" class="btn btn-outline-primary w-100">Access Admin Portal</a>
+                    <div class="col-4">
+                        <div class="eh-stat-pill">
+                            <div class="fs-4 fw-bold" th:text="${totalTenants} + '+'">2+</div>
+                            <div class="small opacity-75">Active Tenants</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -111,43 +84,231 @@
     </div>
 </section>
 
-<!-- Featured Properties -->
-<section class="py-5">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
+<!-- Property Categories Section -->
+<section id="categories" class="py-5 bg-white border-bottom">
+    <div class="container py-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
             <div>
-                <h2 class="fw-bold mb-1">Featured Rental Listings</h2>
-                <p class="text-muted mb-0">Verified properties approved by our system administrator.</p>
+                <span class="eh-section-eyebrow">Browse by Category</span>
+                <h2 class="fw-bold mt-1 mb-1">Explore Property Categories</h2>
+                <p class="text-muted mb-0">Filter curated homes tailored to your lifestyle and budget.</p>
             </div>
-            <a th:href="@{/properties}" class="btn btn-outline-primary">View All Properties <i class="bi bi-arrow-right ms-1"></i></a>
+            <a th:href="@{/properties}" class="btn btn-outline-primary btn-sm px-3">
+                View Full Catalog <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-3 g-md-4">
+            <div class="col-6 col-md-4 col-lg" th:each="cat : ${categories}">
+                <a th:href="@{/properties(propertyType=${cat.name})}" class="eh-category-card">
+                    <div class="eh-category-icon">
+                        <i class="bi" th:classappend="${cat.iconClass != null ? cat.iconClass : 'bi-building'}"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1" th:text="${cat.name}">Apartment</h5>
+                    <p class="text-muted small mb-2" th:text="${cat.description}">Modern city residences</p>
+                    <span class="badge bg-light text-dark border">
+                        <span th:text="${categoryCounts[cat.name] != null ? categoryCounts[cat.name] : 0}">1</span> Available
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties Section -->
+<section id="featured" class="py-5">
+    <div class="container py-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+            <div>
+                <span class="eh-section-eyebrow">Curated Portfolio</span>
+                <h2 class="fw-bold mt-1 mb-1">Featured Properties</h2>
+                <p class="text-muted mb-0">Verified listings approved by our platform administrators.</p>
+            </div>
+            <a th:href="@{/properties}" class="btn btn-primary px-4">
+                Explore All Properties <i class="bi bi-arrow-right ms-1"></i>
+            </a>
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4" th:each="prop : ${featuredProperties}">
-                <div class="card h-100 card-hover overflow-hidden border-0 shadow-sm">
-                    <div class="position-relative" style="height: 220px;">
-                        <img th:src="${prop.imageUrl != null ? prop.imageUrl : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'}"
-                             class="w-100 h-100 object-fit-cover" alt="Property Image">
-                        <span class="position-absolute top-0 start-0 m-3 badge bg-dark bg-opacity-75 px-3 py-2" th:text="${prop.propertyType}">Apartment</span>
-                        <span class="position-absolute bottom-0 start-0 m-3 badge bg-primary px-3 py-2 fs-6">
-                            $<span th:text="${#numbers.formatDecimal(prop.price, 0, 'COMMA', 0, 'POINT')}">2,500</span>/month
+            <div class="col-md-6 col-lg-4" th:each="prop : ${featuredProperties}">
+                <div class="card h-100 card-hover eh-property-card overflow-hidden border-0">
+                    <div class="eh-property-img-wrap">
+                        <img th:src="${prop.primaryImageUrl}"
+                             onerror="this.onerror=null;this.src='/images/property-placeholder.svg';"
+                             alt="Property Photograph">
+                        <span class="position-absolute top-0 start-0 m-3 badge bg-dark bg-opacity-75 px-3 py-2 rounded-pill"
+                              th:text="${prop.propertyType}">Apartment</span>
+                        <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm rounded-pill">
+                            <i class="bi bi-eye me-1 text-primary"></i><span th:text="${prop.viewsCount}">0</span>
+                        </span>
+                        <span class="position-absolute bottom-0 start-0 m-3 eh-price-tag">
+                            $<span th:text="${#numbers.formatDecimal(prop.price, 0, 'COMMA', 0, 'POINT')}">2,800</span><small class="fw-normal opacity-75">/mo</small>
                         </span>
                     </div>
                     <div class="card-body p-4">
-                        <h5 class="card-title fw-bold text-truncate" th:text="${prop.title}">Downtown Luxury Loft</h5>
+                        <h5 class="card-title fw-bold text-truncate mb-2" th:text="${prop.title}">Luxury Downtown Loft</h5>
                         <p class="text-muted small mb-3">
-                            <i class="bi bi-geo-alt me-1 text-danger"></i>
+                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>
                             <span th:text="${prop.address} + ', ' + ${prop.city} + ', ' + ${prop.state}">San Francisco, CA</span>
                         </p>
                         <div class="d-flex justify-content-between border-top pt-3 text-muted small">
-                            <span><i class="bi bi-door-open me-1"></i> <strong th:text="${prop.bedrooms}">2</strong> Beds</span>
-                            <span><i class="bi bi-droplet me-1"></i> <strong th:text="${prop.bathrooms}">2</strong> Baths</span>
-                            <span><i class="bi bi-arrows-fullscreen me-1"></i> <strong th:text="${prop.areaSqFt != null ? prop.areaSqFt : '1100'}">1100</strong> sqft</span>
+                            <span><i class="bi bi-door-open me-1 text-primary"></i><strong th:text="${prop.bedrooms}">2</strong> Beds</span>
+                            <span><i class="bi bi-droplet me-1 text-primary"></i><strong th:text="${prop.bathrooms}">2</strong> Baths</span>
+                            <span><i class="bi bi-arrows-fullscreen me-1 text-primary"></i><strong th:text="${prop.areaSqFt != null ? prop.areaSqFt : '1100'}">1100</strong> sqft</span>
                         </div>
                     </div>
                     <div class="card-footer bg-white border-0 p-4 pt-0">
-                        <a th:href="@{/properties/{id}(id=${prop.id})}" class="btn btn-primary w-100">View Details &amp; Apply</a>
+                        <a th:href="@{/properties/{id}(id=${prop.id})}" class="btn btn-outline-primary w-100">
+                            View Details &amp; Schedule Tour <i class="bi bi-arrow-up-right ms-1"></i>
+                        </a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About & Role Portals Section -->
+<section id="about" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-3">
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <span class="eh-section-eyebrow">About EstateHub</span>
+                <h2 class="fw-bold display-6 mt-1 mb-3">Built for Clarity, Speed &amp; Trust in Real Estate</h2>
+                <p class="text-muted mb-4" style="line-height: 1.8;">
+                    EstateHub replaces fragmented spreadsheets and manual follow-ups with a centralized relational
+                    architecture. Every listing goes through administrator verification, inquiries and tours are tracked
+                    in real time, and digital rental agreements keep tenants and property managers aligned.
+                </p>
+                <div class="d-grid gap-3">
+                    <div class="eh-about-feature">
+                        <div class="stat-icon bg-primary-subtle text-primary flex-shrink-0"><i class="bi bi-shield-check"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Admin-Verified Property Listings</h6>
+                            <p class="text-muted small mb-0">Every property undergoes review before going live so tenants browse accurate specifications and pricing.</p>
+                        </div>
+                    </div>
+                    <div class="eh-about-feature">
+                        <div class="stat-icon bg-warning-subtle text-warning flex-shrink-0"><i class="bi bi-calendar2-check"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Direct Inquiries &amp; Viewing Appointments</h6>
+                            <p class="text-muted small mb-0">Prospective renters can book in-person tours or send property inquiries stored securely via JDBC.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card h-100 card-hover p-4 border bg-light">
+                            <div class="stat-icon bg-info-subtle text-info mb-3"><i class="bi bi-people-fill"></i></div>
+                            <h5 class="fw-bold">Tenant Portal</h5>
+                            <p class="text-muted small mb-3">Search homes, submit rental applications, track agreements, and manage your rental profile.</p>
+                            <a th:href="@{/tenant/dashboard}" class="btn btn-sm btn-outline-primary mt-auto">Open Tenant Portal</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 card-hover p-4 border bg-light">
+                            <div class="stat-icon bg-success-subtle text-success mb-3"><i class="bi bi-building-gear"></i></div>
+                            <h5 class="fw-bold">Manager Portal</h5>
+                            <p class="text-muted small mb-3">Publish listings, respond to inquiries &amp; tours, approve applicants, and monitor analytics.</p>
+                            <a th:href="@{/manager/dashboard}" class="btn btn-sm btn-outline-primary mt-auto">Open Manager Portal</a>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card card-hover p-4 border bg-light">
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="stat-icon bg-primary-subtle text-primary flex-shrink-0"><i class="bi bi-shield-lock-fill"></i></div>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Administrator Console</h5>
+                                        <p class="text-muted small mb-0">Approve listings, manage users, inspect audit logs, and oversee platform metrics.</p>
+                                    </div>
+                                </div>
+                                <a th:href="@{/admin/dashboard}" class="btn btn-primary btn-sm px-3 flex-shrink-0">Admin Console</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section (Database-Backed Inquiry Form) -->
+<section id="contact" class="eh-contact-section py-5">
+    <div class="container py-3">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <span class="badge bg-primary bg-opacity-25 text-info px-3 py-2 rounded-pill mb-3">Get in Touch</span>
+                <h2 class="fw-bold text-white mb-3">Have Questions About a Property or Partnership?</h2>
+                <p class="text-secondary mb-4" style="line-height: 1.75;">
+                    Send us a message using the form and our advisory team will follow up promptly. All inquiries are
+                    logged directly in our relational database for manager and administrator review.
+                </p>
+                <div class="d-grid gap-3 text-light small">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-white bg-opacity-10 text-info"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <div class="fw-semibold">Headquarters</div>
+                            <div class="text-secondary">450 Market Street, Suite 300, San Francisco, CA</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-white bg-opacity-10 text-info"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <div class="fw-semibold">Email Support</div>
+                            <div class="text-secondary">support@estatehub.com</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-white bg-opacity-10 text-info"><i class="bi bi-telephone"></i></div>
+                        <div>
+                            <div class="fw-semibold">Advisory Desk</div>
+                            <div class="text-secondary">+1 (555) 234-5678</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg p-4 p-md-5 text-dark">
+                    <h4 class="fw-bold mb-1">Send Us a Message</h4>
+                    <p class="text-muted small mb-4">Fill out the details below and we will get back to you within 24 hours.</p>
+                    <form th:action="@{/contact}" method="post" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Full Name *</label>
+                            <input type="text" name="senderName" class="form-control"
+                                   th:value="${currentUser != null ? currentUser.name : ''}"
+                                   placeholder="e.g. Jordan Lee" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Email Address *</label>
+                            <input type="email" name="senderEmail" class="form-control"
+                                   th:value="${currentUser != null ? currentUser.email : ''}"
+                                   placeholder="you@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Phone Number</label>
+                            <input type="text" name="senderPhone" class="form-control"
+                                   th:value="${currentUser != null ? currentUser.phoneNumber : ''}"
+                                   placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Subject</label>
+                            <input type="text" name="subject" class="form-control" placeholder="Listing question, relocation, etc.">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Message *</label>
+                            <textarea name="message" class="form-control" rows="4" minlength="10"
+                                      placeholder="Tell us what kind of home or assistance you are looking for..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary px-4 py-2">
+                                <i class="bi bi-send me-2"></i>Submit Inquiry
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

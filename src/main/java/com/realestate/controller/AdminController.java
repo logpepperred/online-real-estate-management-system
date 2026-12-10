@@ -21,19 +21,25 @@ public class AdminController {
     private final RentalAgreementService agreementService;
     private final ActivityLogService activityLogService;
     private final SystemSettingService settingService;
+    private final PropertyInquiryService inquiryService;
+    private final AppointmentService appointmentService;
 
     public AdminController(UserService userService,
                            PropertyService propertyService,
                            RentalApplicationService applicationService,
                            RentalAgreementService agreementService,
                            ActivityLogService activityLogService,
-                           SystemSettingService settingService) {
+                           SystemSettingService settingService,
+                           PropertyInquiryService inquiryService,
+                           AppointmentService appointmentService) {
         this.userService = userService;
         this.propertyService = propertyService;
         this.applicationService = applicationService;
         this.agreementService = agreementService;
         this.activityLogService = activityLogService;
         this.settingService = settingService;
+        this.inquiryService = inquiryService;
+        this.appointmentService = appointmentService;
     }
 
     private User getAdminUser(Authentication auth) {
@@ -214,5 +220,33 @@ public class AdminController {
         model.addAttribute("pendingApplications", applicationService.countByStatus(ApplicationStatus.PENDING));
 
         return "admin/reports";
+    }
+
+    // 7. Inquiries & Viewing Appointments Oversight
+    @GetMapping("/inquiries")
+    public String viewAllInquiriesAndAppointments(Model model, Authentication auth) {
+        model.addAttribute("currentUser", getAdminUser(auth));
+        model.addAttribute("inquiries", inquiryService.getAllInquiries());
+        model.addAttribute("appointments", appointmentService.getAllAppointments());
+        model.addAttribute("newInquiriesCount", inquiryService.countNewInquiries());
+        return "admin/inquiries";
+    }
+
+    @PostMapping("/inquiries/status/{id}")
+    public String updateInquiryStatus(@PathVariable("id") Long id,
+                                      @RequestParam("status") InquiryStatus status,
+                                      RedirectAttributes redirectAttributes) {
+        inquiryService.updateStatus(id, status);
+        redirectAttributes.addFlashAttribute("successMessage", "Inquiry status updated to " + status + ".");
+        return "redirect:/admin/inquiries";
+    }
+
+    @PostMapping("/appointments/status/{id}")
+    public String updateAppointmentStatus(@PathVariable("id") Long id,
+                                          @RequestParam("status") AppointmentStatus status,
+                                          RedirectAttributes redirectAttributes) {
+        appointmentService.updateStatus(id, status);
+        redirectAttributes.addFlashAttribute("successMessage", "Appointment status updated to " + status + ".");
+        return "redirect:/admin/inquiries";
     }
 }

@@ -1,8 +1,11 @@
 package com.realestate.service;
 
 import com.realestate.model.Property;
+import com.realestate.model.PropertyCategory;
+import com.realestate.model.PropertyImage;
 import com.realestate.model.PropertyStatus;
 import com.realestate.model.User;
+import com.realestate.repository.PropertyCategoryRepository;
 import com.realestate.repository.PropertyRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,13 +16,16 @@ import java.util.Optional;
 public class PropertyService {
 
     private final PropertyRepository propertyRepository;
+    private final PropertyCategoryRepository categoryRepository;
     private final ActivityLogService activityLogService;
     private final NotificationService notificationService;
 
     public PropertyService(PropertyRepository propertyRepository,
+                           PropertyCategoryRepository categoryRepository,
                            ActivityLogService activityLogService,
                            NotificationService notificationService) {
         this.propertyRepository = propertyRepository;
+        this.categoryRepository = categoryRepository;
         this.activityLogService = activityLogService;
         this.notificationService = notificationService;
     }
@@ -40,9 +46,20 @@ public class PropertyService {
         return propertyRepository.findById(id);
     }
 
+    private void syncCategoryAndPrimaryImage(Property property) {
+        if (property.getPropertyType() != null && !property.getPropertyType().isBlank()) {
+            Optional<PropertyCategory> cat = categoryRepository.findByNameIgnoreCase(property.getPropertyType().trim());
+            cat.ifPresent(property::setCategory);
+        }
+        if (property.getImageUrl() != null && !property.getImageUrl().isBlank() && property.getImages().isEmpty()) {
+            property.getImages().add(new PropertyImage(property, property.getImageUrl().trim(), "Main View", true, 1));
+        }
+    }
+
     public Property createProperty(Property property, User manager) {
         property.setManager(manager);
         property.setStatus(PropertyStatus.PENDING_APPROVAL);
+        syncCategoryAndPrimaryImage(property);
         Property saved = propertyRepository.save(property);
         activityLogService.logActivity(manager, "PROPERTY_SUBMITTED",
                 "Manager submitted property listing: '" + saved.getTitle() + "' in " + saved.getCity());
@@ -71,8 +88,9 @@ public class PropertyService {
         existing.setAreaSqFt(updated.getAreaSqFt());
         existing.setPropertyType(updated.getPropertyType());
         if (updated.getImageUrl() != null && !updated.getImageUrl().trim().isEmpty()) {
-            existing.setImageUrl(updated.getImageUrl());
+            existing.setImageUrl(updated.getImageUrl().trim());
         }
+        syncCategoryAndPrimaryImage(existing);
 
         Property saved = propertyRepository.save(existing);
         activityLogService.logActivity(manager, "PROPERTY_UPDATED",

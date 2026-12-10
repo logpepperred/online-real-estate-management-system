@@ -19,17 +19,23 @@ public class PropertyManagerController {
     private final RentalApplicationService applicationService;
     private final RentalAgreementService agreementService;
     private final MessageService messageService;
+    private final PropertyInquiryService inquiryService;
+    private final AppointmentService appointmentService;
 
     public PropertyManagerController(UserService userService,
                                      PropertyService propertyService,
                                      RentalApplicationService applicationService,
                                      RentalAgreementService agreementService,
-                                     MessageService messageService) {
+                                     MessageService messageService,
+                                     PropertyInquiryService inquiryService,
+                                     AppointmentService appointmentService) {
         this.userService = userService;
         this.propertyService = propertyService;
         this.applicationService = applicationService;
         this.agreementService = agreementService;
         this.messageService = messageService;
+        this.inquiryService = inquiryService;
+        this.appointmentService = appointmentService;
     }
 
     private User getManager(Authentication auth) {
@@ -271,5 +277,33 @@ public class PropertyManagerController {
         model.addAttribute("monthlyRevenue", monthlyRevenue);
 
         return "manager/analytics";
+    }
+
+    // 6. Inquiries & Viewing Appointments
+    @GetMapping("/inquiries")
+    public String viewInquiriesAndTours(Model model, Authentication auth) {
+        User manager = getManager(auth);
+        model.addAttribute("currentUser", manager);
+        model.addAttribute("inquiries", inquiryService.getManagerInquiries(manager));
+        model.addAttribute("appointments", appointmentService.getAgentAppointments(manager));
+        return "manager/inquiries";
+    }
+
+    @PostMapping("/inquiries/status/{id}")
+    public String updateInquiryStatus(@PathVariable("id") Long id,
+                                      @RequestParam("status") InquiryStatus status,
+                                      RedirectAttributes redirectAttributes) {
+        inquiryService.updateStatus(id, status);
+        redirectAttributes.addFlashAttribute("successMessage", "Inquiry status updated to " + status + ".");
+        return "redirect:/manager/inquiries";
+    }
+
+    @PostMapping("/appointments/status/{id}")
+    public String updateAppointmentStatus(@PathVariable("id") Long id,
+                                          @RequestParam("status") AppointmentStatus status,
+                                          RedirectAttributes redirectAttributes) {
+        appointmentService.updateStatus(id, status);
+        redirectAttributes.addFlashAttribute("successMessage", "Appointment status updated to " + status + ".");
+        return "redirect:/manager/inquiries";
     }
 }

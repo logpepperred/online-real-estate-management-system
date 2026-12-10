@@ -3,174 +3,95 @@
 <head th:fragment="header(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${title} + ' - EstateHub'">EstateHub - Online Real Estate Management</title>
+    <title th:text="${title} + ' | EstateHub'">EstateHub - Online Real Estate Management</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary-color: #0f172a;
-            --surface-color: #f8fafc;
-            --border-color: #e2e8f0;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f1f5f9;
-            color: #334155;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        .navbar {
-            background-color: #ffffff;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.07);
-        }
-        .navbar-brand {
-            font-weight: 700;
-            color: var(--primary-color) !important;
-            letter-spacing: -0.5px;
-        }
-        .nav-link {
-            font-weight: 500;
-            color: #475569;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary-color);
-        }
-        .card {
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07);
-        }
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            border-radius: 8px;
-            font-weight: 500;
-        }
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-            border-color: var(--primary-dark);
-        }
-        .badge-pending {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-        .badge-approved, .badge-active {
-            background-color: #d1fae5;
-            color: #065f46;
-        }
-        .badge-rejected, .badge-terminated {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-        .badge-rented {
-            background-color: #e0e7ff;
-            color: #3730a3;
-        }
-        .sidebar {
-            background-color: #ffffff;
-            min-height: calc(100vh - 65px);
-            border-right: 1px solid var(--border-color);
-        }
-        .sidebar .nav-link {
-            padding: 12px 20px;
-            border-radius: 8px;
-            margin: 4px 12px;
-            color: #64748b;
-        }
-        .sidebar .nav-link.active, .sidebar .nav-link:hover {
-            background-color: #eff6ff;
-            color: var(--primary-color);
-        }
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-        footer {
-            margin-top: auto;
-            background: #ffffff;
-            border-top: 1px solid var(--border-color);
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Design System -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
 <body>
 
 <!-- Navigation Bar Fragment -->
-<nav th:fragment="navbar" class="navbar navbar-expand-lg sticky-top">
-    <div class="container-fluid px-4">
-        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
-            <i class="bi bi-buildings-fill fs-4"></i>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg eh-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand eh-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <span class="eh-brand-mark"><i class="bi bi-buildings-fill"></i></span>
             <span>EstateHub</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-prev bi bi-list fs-3"></span>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+            <span class="bi bi-list fs-2 text-dark"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/}"><i class="bi bi-house me-1"></i> Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/properties}"><i class="bi bi-grid me-1"></i> Browse Properties</a>
+                    <a class="nav-link" th:href="@{/properties}"><i class="bi bi-grid me-1"></i> Properties</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/#categories}"><i class="bi bi-tags me-1"></i> Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/#about}"><i class="bi bi-info-circle me-1"></i> About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/#contact}"><i class="bi bi-envelope me-1"></i> Contact</a>
                 </li>
             </ul>
 
-            <ul class="navbar-nav ms-auto align-items-center gap-2">
+            <ul class="navbar-nav align-items-lg-center gap-2">
                 <!-- If Not Authenticated -->
                 <li class="nav-item" sec:authorize="!isAuthenticated()">
-                    <a class="btn btn-outline-primary btn-sm px-3" th:href="@{/login}">
+                    <a class="btn btn-outline-primary btn-sm px-3 py-2" th:href="@{/login}">
                         <i class="bi bi-box-arrow-in-right me-1"></i> Log In
                     </a>
                 </li>
                 <li class="nav-item" sec:authorize="!isAuthenticated()">
-                    <a class="btn btn-primary btn-sm px-3" th:href="@{/register}">
-                        <i class="bi bi-person-plus me-1"></i> Register
+                    <a class="btn btn-primary btn-sm px-3 py-2" th:href="@{/register}">
+                        <i class="bi bi-person-plus me-1"></i> Get Started
                     </a>
                 </li>
 
                 <!-- If Authenticated -->
                 <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
                     <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 14px;">
-                            <i class="bi bi-person"></i>
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; font-size: 14px;">
+                            <i class="bi bi-person-fill"></i>
                         </div>
-                        <span sec:authentication="name" class="fw-semibold">User</span>
+                        <span sec:authentication="name" class="fw-semibold text-dark small">User</span>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
                         <li sec:authorize="hasRole('ADMIN')">
-                            <a class="dropdown-item" th:href="@{/admin/dashboard}"><i class="bi bi-speedometer2 me-2"></i> Admin Dashboard</a>
+                            <a class="dropdown-item py-2" th:href="@{/admin/dashboard}"><i class="bi bi-speedometer2 me-2 text-primary"></i> Admin Dashboard</a>
+                        </li>
+                        <li sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item py-2" th:href="@{/admin/inquiries}"><i class="bi bi-envelope-paper me-2 text-primary"></i> Inquiries &amp; Tours</a>
                         </li>
                         <li sec:authorize="hasRole('PROPERTY_MANAGER')">
-                            <a class="dropdown-item" th:href="@{/manager/dashboard}"><i class="bi bi-speedometer2 me-2"></i> Manager Dashboard</a>
+                            <a class="dropdown-item py-2" th:href="@{/manager/dashboard}"><i class="bi bi-speedometer2 me-2 text-primary"></i> Manager Dashboard</a>
+                        </li>
+                        <li sec:authorize="hasRole('PROPERTY_MANAGER')">
+                            <a class="dropdown-item py-2" th:href="@{/manager/inquiries}"><i class="bi bi-calendar-check me-2 text-primary"></i> Inquiries &amp; Tours</a>
                         </li>
                         <li sec:authorize="hasRole('TENANT')">
-                            <a class="dropdown-item" th:href="@{/tenant/dashboard}"><i class="bi bi-speedometer2 me-2"></i> Tenant Dashboard</a>
+                            <a class="dropdown-item py-2" th:href="@{/tenant/dashboard}"><i class="bi bi-speedometer2 me-2 text-primary"></i> Tenant Dashboard</a>
                         </li>
                         <li sec:authorize="hasRole('TENANT')">
-                            <a class="dropdown-item" th:href="@{/tenant/profile}"><i class="bi bi-person-gear me-2"></i> Profile & History</a>
+                            <a class="dropdown-item py-2" th:href="@{/tenant/profile}"><i class="bi bi-person-gear me-2 text-primary"></i> Profile &amp; History</a>
                         </li>
-                        <li><a class="dropdown-item" th:href="@{/messages}"><i class="bi bi-chat-dots me-2"></i> Messages</a></li>
+                        <li><a class="dropdown-item py-2" th:href="@{/messages}"><i class="bi bi-chat-dots me-2 text-primary"></i> Messages</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form th:action="@{/logout}" method="post" class="d-inline">
-                                <button type="submit" class="dropdown-item text-danger">
+                                <button type="submit" class="dropdown-item py-2 text-danger">
                                     <i class="bi bi-box-arrow-right me-2"></i> Logout
                                 </button>
                             </form>
@@ -183,28 +104,77 @@
 </nav>
 
 <!-- Alert Messages Fragment -->
-<div th:fragment="alerts" class="container-fluid px-4 mt-3">
-    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+<div th:fragment="alerts" class="container mt-3">
+    <div th:if="${successMessage}" data-auto-dismiss="true" class="alert alert-success alert-dismissible fade show d-flex align-items-center border-0 shadow-sm rounded-3" role="alert">
         <i class="bi bi-check-circle-fill me-2 fs-5"></i>
         <div th:text="${successMessage}">Operation successful!</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show d-flex align-items-center border-0 shadow-sm rounded-3" role="alert">
         <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
         <div th:text="${errorMessage}">An error occurred.</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 </div>
 
-<!-- Footer Fragment -->
-<footer th:fragment="footer" class="py-4 mt-auto">
-    <div class="container text-center text-muted">
-        <p class="mb-1 fw-medium">Online Real Estate Management System &bull; B.Tech Academic Project</p>
-        <small>&copy; 2026 EstateHub. Built with Spring Boot, Spring Security, JPA &amp; Thymeleaf.</small>
+<!-- Professional Multi-Column Footer Fragment -->
+<footer th:fragment="footer" class="eh-footer pt-5 pb-4 mt-auto">
+    <div class="container">
+        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="eh-brand-mark"><i class="bi bi-buildings-fill"></i></span>
+                    <span class="fs-5 fw-bold text-white">EstateHub</span>
+                </div>
+                <p class="small text-secondary mb-3" style="line-height: 1.7;">
+                    A modern, database-driven Online Real Estate Management System connecting prospective tenants,
+                    licensed property managers, and administrators on one transparent platform.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#contact" aria-label="Email"><i class="bi bi-envelope-fill fs-5"></i></a>
+                    <a th:href="@{/properties}" aria-label="Properties"><i class="bi bi-buildings fs-5"></i></a>
+                    <a th:href="@{/api/jdbc/health}" target="_blank" aria-label="System Status"><i class="bi bi-database-check fs-5"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="text-white fw-semibold mb-3">Explore</h6>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/properties}">All Properties</a></li>
+                    <li><a th:href="@{/#categories}">Categories</a></li>
+                    <li><a th:href="@{/#about}">About Platform</a></li>
+                    <li><a th:href="@{/#contact}">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h6 class="text-white fw-semibold mb-3">Property Types</h6>
+                <ul class="list-unstyled small d-grid gap-2">
+                    <li><a th:href="@{/properties(propertyType='Apartment')}">Luxury Apartments</a></li>
+                    <li><a th:href="@{/properties(propertyType='Villa')}">Modern Villas</a></li>
+                    <li><a th:href="@{/properties(propertyType='Condo')}">Waterfront Condos</a></li>
+                    <li><a th:href="@{/properties(propertyType='Studio')}">Urban Studios</a></li>
+                    <li><a th:href="@{/properties(propertyType='Townhouse')}">Family Townhouses</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h6 class="text-white fw-semibold mb-3">Contact &amp; Support</h6>
+                <ul class="list-unstyled small d-grid gap-2 text-secondary">
+                    <li><i class="bi bi-geo-alt text-primary me-2"></i>450 Market Street, Suite 300, San Francisco, CA</li>
+                    <li><i class="bi bi-telephone text-primary me-2"></i>+1 (555) 234-5678</li>
+                    <li><i class="bi bi-envelope text-primary me-2"></i>support@estatehub.com</li>
+                    <li><i class="bi bi-clock text-primary me-2"></i>Mon – Sat: 9:00 AM – 6:30 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small text-secondary gap-2">
+            <span>&copy; 2026 EstateHub Real Estate Management System. All rights reserved.</span>
+            <span>Powered by Spring Boot, JDBC &amp; Spring Data JPA, Spring Security &amp; Thymeleaf</span>
+        </div>
     </div>
-    <!-- Bootstrap JS Bundle -->
+    <!-- Bootstrap JS Bundle & Chart.js & Custom JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/main.js}"></script>
 </footer>
 
 </body>

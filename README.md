@@ -1,85 +1,185 @@
-# Online Real Estate Management System
+# EstateHub – Online Real Estate Management System
+
+A Java-based web application designed to simplify property listing, rental management, tenant applications, and real estate operations through a centralized platform.
 
 ## Project Overview
 
-The Online Real Estate Management System is a Java-based web application developed to simplify property listing and management. It provides a centralized platform for managing property information and supporting real estate-related activities.
+EstateHub provides a web-based platform connecting property managers, tenants, and administrators. It supports property discovery, rental applications, property inquiries, appointment scheduling, and management of rental-related activities.
 
 ## Technologies Used
 
-- Java 21
-- Spring Boot 3
-- Spring Data JPA
-- Spring Security
-- JDBC
-- Thymeleaf
-- Bootstrap 5
-- Maven
-- H2 Database
+| Technology | Purpose |
+|---|---|
+| Java 21 | Backend programming |
+| Spring Boot 3 | Application framework |
+| Spring Data JPA | Database operations |
+| Spring Security | Authentication and authorization |
+| JDBC | Database connectivity |
+| Thymeleaf | Server-side web pages |
+| Bootstrap 5 | Responsive user interface |
+| Maven | Build and dependency management |
+| H2 Database | Default local database |
+| MySQL | Alternative database |
 
-## Key Features
+## Main Modules
 
-- Property listing and information management
-- Web-based user interface
-- Database integration for storing application data
-- Server-side application development using Spring Boot
-- Responsive interface using Thymeleaf and Bootstrap
+### 1. Tenant Module
+- Tenant dashboard
+- Property browsing
+- Rental applications
+- Property inquiries
+- Appointment management
+- Rental agreement viewing
+- Profile management
+- Notifications
 
-*Note: Include additional features, such as user roles, rental applications, or lease management, only if they are implemented in your project.*
+### 2. Property Manager Module
+- Manager dashboard
+- Property management
+- Tenant application management
+- Inquiry management
+- Appointment management
+- Rental agreement management
+
+### 3. Administrator Module
+- Admin dashboard
+- User management
+- Property management
+- Application management
+- Inquiry management
+- Appointment management
+- Agreement management
+- Reports and analytics
+- Notification management
 
 ## Project Structure
 
 ```text
 online-real-estate-management-system/
 ├── src/
-│   └── main/
+│   ├── main/
+│   │   ├── java/com/realestate/
+│   │   │   ├── config/
+│   │   │   ├── controller/
+│   │   │   ├── dao/
+│   │   │   ├── model/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   └── util/
+│   │   └── resources/
+│   │       ├── static/
+│   │       ├── templates/
+│   │       ├── application.properties
+│   │       └── application-mysql.properties
+│   └── test/
+├── database/
+│   └── schema.sql
+├── docs/
+│   ├── er-diagram.md
+│   └── images/
+├── .env.example
 ├── .gitignore
 ├── pom.xml
 ├── README.md
-├── PRESENTATION.md
-├── presentation_slides.html
 └── run.sh
 ```
 
 ## Prerequisites
 
-- Java 21 or compatible JDK
-- Maven, if not using the Maven wrapper
+Before running the project, install:
+
+- Java Development Kit (JDK) 21
+- Apache Maven
 - Git
+- A web browser
 
-## How to Run
+## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-   ```bash
-   git clone https://github.com/logpepperred/online-real-estate-management-system.git
-   ```
+```bash
+git clone https://github.com/logpepperred/online-real-estate-management-system.git
+```
 
-2. Navigate to the project directory:
+### 2. Navigate to the Project
 
-   ```bash
-   cd online-real-estate-management-system
-   ```
+```bash
+cd online-real-estate-management-system
+```
 
-3. Start the application using your configured run script:
+### 3. Configure the Database
 
-   ```bash
-   ./run.sh
-   ```
+The default configuration uses an H2 file-based database. No separate database installation is required for the default setup.
 
-4. Open your browser at:
+The application stores its local database files in the `data/` directory.
 
-   ```text
-   http://localhost:8080
-   ```
+For MySQL, configure the required environment variables:
 
-## Database
+- `MYSQL_URL`
+- `MYSQL_USERNAME`
+- `MYSQL_PASSWORD`
 
-The project uses the database configuration specified in the application settings. Check the configuration files for the active database and connection details.
+Then activate the MySQL profile.
+
+### 4. Run the Application
+
+Using the provided script:
+
+```bash
+chmod +x run.sh
+./run.sh
+```
+
+Alternatively, use Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+### 5. Open the Application
+
+Visit:
+
+http://localhost:8080
+
+## Running Tests
+
+Execute the following command:
+
+```bash
+mvn clean test
+```
+
+## Database Documentation
+
+The project includes:
+
+- Database schema: `database/schema.sql`
+- Entity relationship documentation: `docs/er-diagram.md`
+- Entity relationship diagram: `docs/images/er-diagram.svg`
+
+## Application Screenshots
+
+Screenshots of the application are available in:
+
+`docs/images/screenshots/`
+
+## Security Notes
+
+- Local database files and environment-specific configuration are excluded from version control.
+- Configure your own database credentials when using MySQL.
+- Change demo account passwords before any production deployment.
+- The default H2 configuration is intended for local development and demonstration.
 
 ## Author
 
-Lalit Kumar
+**Lalit Kumar**
 
-## Repository
+## GitHub Repository
 
 https://github.com/logpepperred/online-real-estate-management-system
+
+---
+
+*EstateHub – Online Real Estate Management System*  
+*Academic Project*
